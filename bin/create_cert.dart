@@ -10,15 +10,13 @@ void main(List<String> args) {
       'common-name',
       abbr: 'c',
       defaultsTo: 'localhost.direct',
-      help:
-          "The common name to write into the certificate's identity.  This should match the dmoain name.",
+      help: "The common name to write into the certificate's identity.  This should match the dmoain name.",
     )
     ..addOption(
       'expires',
       abbr: 'e',
       defaultsTo: '30y',
-      help:
-          'The amount of time before the certificate expires.  End with "y" for years or "d" for days.',
+      help: 'The amount of time before the certificate expires.  End with "y" for years or "d" for days.',
     )
     ..addOption(
       'keypass',

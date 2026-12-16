@@ -1,0 +1,17 @@
+host: localhost
+port: 5434
+log: info
+routes:
+  /api/:
+    log: fine
+    redirect: http://localhost.direct:8081
+    interceptors:
+      - type: cookie
+        with:
+          allow-secure: false
+  /:
+    log: fine
+    interceptors:
+      - type: serve-files
+        with:
+          path: public

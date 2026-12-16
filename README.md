@@ -18,8 +18,10 @@
     - [remove-headers](#remove-headers)
     - [replace-body](#replace-body)
     - [replace-headers](#replace-headers)
+    - [serve-files](#serve-files)
     - [set-headers](#set-headers)
     - [set-response](#set-response)
+- [Examples](#examples)
 - [HTTPS](#https)
 
 <!-- END doctoc -->
@@ -178,6 +180,7 @@ Routes are evaluated in order and the first match is used. If no route matches t
 | [remove-headers]  | :white_check_mark: | :white_check_mark: | Removes a set of headers.                                                                                 |
 | [replace-body]    |        :x:         | :white_check_mark: | Replaces text within the response body.                                                                   |
 | [replace-headers] | :white_check_mark: | :white_check_mark: | Replaces the value of headers.                                                                            |
+| [serve-files]     | :white_check_mark: |        :x:         | Serves static files from a local directory while preventing path traversal outside that directory.        |
 | [set-headers]     | :white_check_mark: | :white_check_mark: | Sets a mapping of key / value pairs on the request and/or response.                                       |
 | [set-response]    |        :x:         | :white_check_mark: | Sets the entire response. Used mainly for mock responses.                                                 |
 
@@ -188,6 +191,7 @@ Routes are evaluated in order and the first match is used. If no route matches t
 [remove-headers]: #remove-headers
 [replace-body]: #replace-body
 [replace-headers]: #replace-headers
+[serve-files]: #serve-files
 [set-headers]: #set-headers
 [set-response]: #set-response
 
@@ -252,6 +256,19 @@ Replaces all instances of `from` in the headers with the value in `replace`.
 | `request`  | `true`  | Alters the request headers when `true`.      |
 | `response` | `true`  | Alters the response headers when `true`.     |
 
+#### serve-files
+
+Serves static files from a local directory (`path`). All files and subdirectories within `path` are allowed, while any path traversal or symlink attempting to escape `path` is blocked with `403 Forbidden`.
+
+**Parameters**
+
+| Key           | Default      | Description                                                                                         |
+| ------------- | ------------ | --------------------------------------------------------------------------------------------------- |
+| `path`        | `.`          | Local directory path (absolute or relative to the config file) to serve files from.                 |
+| `index`       | `index.html` | Default file to serve when a directory is requested. Set to `null` or `""` to disable.              |
+| `headers`     | `{}`         | Optional key / value pair map of additional response headers to set.                                |
+| `fallthrough` | `false`      | When `true`, passes requests to subsequent interceptors / `redirect` if a file is not found (`404`).|
+
 #### set-headers
 
 Sets the given headers on the request and / or response.
@@ -275,6 +292,17 @@ Performs cookie modifications to make it appear as if the cookies are sent direc
 | `body`        | _n/a_   | The file name of the file to use as the response body. |
 | `headers`     | `[]`    | The key / value pair map of headers to set.            |
 | `status-code` | `200`   | The status code to set.                                |
+
+---
+
+## Examples
+
+See [`example/`](example/README.md) for runnable examples demonstrating ReServe's proxy, CORS, cookie rewriting, and static file serving capabilities:
+
+- **[Shared API Server](example/api_server/README.md)**: A local cookie-gated HTTP server on `http://localhost.direct:8081` with no CORS headers and a `session` cookie domain-locked to `localhost.direct`.
+- **[Flutter Web App](example/flutter_app/README.md)**: A Flutter web app on `localhost` calling the `localhost.direct` API server through ReServe using `cors` (`allow-credentials: true`) and `cookie` (`allow-secure: false`).
+- **[Static Site](example/static_site/README.md)**: A static HTML/CSS/JS site (with nested `assets/`) served directly by ReServe via `serve-files` while proxying `/api/` to the shared API server.
+- **[Proxied Web Assets](example/proxied_web/README.md)**: A Dart static asset server hosting files under `/static/` that ReServe proxies and remaps to `/web/` alongside `/api/`.
 
 ---
 

@@ -1,3 +1,8 @@
+## 1.3.0
+
+- Added example applications
+- Added ability to act as a web server for static local files
+
 ## 1.2.0
 
 - Updated so that set_response paths are relative to the config path rather than the current path

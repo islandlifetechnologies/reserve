@@ -25,6 +25,9 @@ enum InterceptorType {
   @JsonValue('replace-headers')
   replaceHeaders('replace-headers', ReplaceHeadersInterceptor.builder),
 
+  @JsonValue('serve-files')
+  serveFiles('serve-files', ServeFilesInterceptor.builder),
+
   @JsonValue('set-headers')
   setHeaders('set-headers', SetHeadersInterceptor.builder),
 

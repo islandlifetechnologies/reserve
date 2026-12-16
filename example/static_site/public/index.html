@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReServe Static Site Example</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>ReServe Static Site Example</h1>
+      <p>
+        This static website is served directly by ReServe via the
+        <code>serve-files</code> interceptor and calls the same cookie-gated API
+        server (<code>http://localhost.direct:8081</code>) through
+        <code>/api/</code>.
+      </p>
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" value="demo" />
+      </div>
+
+      <div class="actions">
+        <button id="login-btn" type="button">Login</button>
+        <button id="items-btn" type="button" class="secondary">Fetch Items</button>
+        <button id="logout-btn" type="button" class="outline">Logout</button>
+      </div>
+
+      <p id="status" class="status">
+        Not logged in. Try "Fetch Items" to see 401, or "Login" first.
+      </p>
+
+      <ul id="items-list" class="items"></ul>
+    </main>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>

@@ -10,6 +10,7 @@ export 'src/interceptor/replace_body_response_interceptor.dart';
 export 'src/interceptor/replace_headers_interceptor.dart';
 export 'src/interceptor/request_interceptor.dart';
 export 'src/interceptor/response_interceptor.dart';
+export 'src/interceptor/serve_files_interceptor.dart';
 export 'src/interceptor/set_headers_interceptor.dart';
 export 'src/interceptor/set_response_request_interceptor.dart';
 //
