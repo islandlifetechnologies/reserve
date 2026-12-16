@@ -7,7 +7,6 @@ on:
     paths:
       - .github/workflows/publish.yaml
       - pubspec.yaml
-
 jobs:
   build:
     runs-on: ubuntu-latest

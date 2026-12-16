@@ -7,4 +7,5 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    - example/flutter_app/**
 include: package:ilt_lints/lints.yaml
